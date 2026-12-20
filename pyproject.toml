@@ -5,7 +5,10 @@ build-backend = "uv_build"
 [project]
 name = "academic-lite-mcp"
 version = "0.2.0"
-description = "Compact, read-only OpenAlex and Semantic Scholar search over MCP stdio"
+description = "Search OpenAlex and Semantic Scholar, merge papers by DOI, and explore citations over MCP stdio."
+authors = [{ name = "Zhang Yuhan" }]
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["mcp>=1.27.0,<2"]
@@ -14,8 +17,19 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.14",
+    "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
+
+[project.urls]
+Homepage = "https://github.com/senyamiku1101/academic-lite-mcp"
+Repository = "https://github.com/senyamiku1101/academic-lite-mcp.git"
+Documentation = "https://github.com/senyamiku1101/academic-lite-mcp#readme"
+"Bug Tracker" = "https://github.com/senyamiku1101/academic-lite-mcp/issues"
+Changelog = "https://github.com/senyamiku1101/academic-lite-mcp/blob/main/CHANGELOG.md"
 
 [project.scripts]
 academic-lite-mcp = "academic_lite.__main__:main"
@@ -23,4 +37,4 @@ academic-lite-mcp = "academic_lite.__main__:main"
 [tool.uv.build-backend]
 module-root = ""
 module-name = "academic_lite"
-source-include = ["CHANGELOG.md", "tests/*.py", "scripts/check_dist.py"]
+source-include = ["README.zh-CN.md", "CHANGELOG.md", "tests/*.py", "scripts/check_dist.py"]

@@ -2,6 +2,9 @@
   "name": "@local/academic-lite-mcp",
   "version": "0.2.0",
   "private": true,
+  "author": "Zhang Yuhan",
+  "license": "MIT",
+  "repository": "github:senyamiku1101/academic-lite-mcp",
   "type": "module",
   "exports": {
     "./locale/*.json": "./locale/*.json",
@@ -14,6 +17,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "LICENSE",
+    "README.zh-CN.md",
     "README.md"
   ],
   "dsh": {

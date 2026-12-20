@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- 署名 Zhang Yuhan，采用 MIT 许可证。补齐中英文使用指南与项目链接。
+- 增加仅手动触发的 PyPI 可信发布流程。推送和拉取请求只执行测试。
 - 支持通过本地源码、wheel 或安装后的 `academic-lite-mcp` 控制台命令启动；新增 `--version`。
 - 保持 `python -m academic_lite`、两个 API Key 环境变量、六个工具名及输入输出兼容。
 - 统一 Python 包、MCP 握手和上游 User-Agent 使用的版本号。

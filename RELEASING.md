@@ -1,18 +1,25 @@
-# 维护者发布清单
+# 发布 Academic Lite MCP
 
-本项目使用 Git 管理版本、GitHub 运行检查、PyPI 分发，三者互相独立。**本地构建和推送 Git 标签都不会触发 PyPI 发布。**
+生产项目：`academic-lite-mcp`。源代码与发布产物按 MIT 许可分发。推送分支或 Git 标签不会自动发布。只有从本仓库 `main` 分支手动启动 **Publish to PyPI** 且显式启用 `publish` 的任务会请求发布权限。
 
-## 1. 首次公开之前
+## 首次绑定 PyPI
 
-- 确认代码、图标和文档有权公开，选择合适的许可证并更新分发元数据。没有明确许可前保持仓库私有。
-- 核对 PyPI 项目名 `academic-lite-mcp` 可用且归属正确。查询不到不等于已经保留；若改名，请同步调整命令、测试与文档。
-- 使用自己的 GitHub 账户建立仓库。只提交审核过的源码、文档、工作流、测试和 `uv.lock`。检查 `git status --short` 与 `git diff --cached`，不要上传本地密钥、缓存或虚拟环境。
-- 配置 PyPI 账户和双因素认证。发布凭据与 OpenAlex / Semantic Scholar 的检索密钥无关，不要写入仓库、命令参数或 MCP 客户端。
+由 PyPI 项目所有者登录 [Publishing](https://pypi.org/manage/account/publishing/)，在 **Add a new pending publisher → GitHub** 设置：
 
-## 2. 每个版本
+| 字段 | 值 |
+| --- | --- |
+| PyPI Project Name | `academic-lite-mcp` |
+| Owner | `senyamiku1101` |
+| Repository name | `academic-lite-mcp` |
+| Workflow name | `publish.yml` |
+| Environment name | `pypi` |
 
-1. 在 `pyproject.toml` 设置新版本，同步仓库内兼容用的私有 `package.json` 版本号。补充 `CHANGELOG.md`。若修改依赖，同步 `requirements.txt`，运行 `uv lock` 并审查锁文件变化。
-2. 在干净的工作树执行以下检查，确保 `dist/` 只有本次的一份源码包和一份 wheel。保留旧 wheel 时应另存到仓库外。
+首次上传成功后，待生效的绑定会自动转为正式绑定。若已有同名项目，请通过项目管理页的 Publishing 配置，并确认项目确实归你所有。GitHub 环境 `pypi` 应只允许 `main` 部署。不要创建存放 PyPI 令牌的仓库秘密，也不要使用检索 API 密钥发布。
+
+## 发布前检查
+
+1. 更新 `pyproject.toml` 和兼容清单 `package.json` 的版本，补充 `CHANGELOG.md` 和双语示例。如有依赖变更，同步 `requirements.txt`。运行 `uv lock` 并审查锁文件。
+2. 在干净的工作树中执行下列命令。将旧发行文件另存到项目外，`dist/` 仅放当前的一份 wheel 和一份源码包。
 
 ```sh
 uv sync --locked
@@ -21,16 +28,17 @@ uv build --no-sources
 uv run --locked python scripts/check_dist.py
 ```
 
-3. 检查 GitHub Actions 的 Windows 与 Linux 结果。人工审查发布说明、包内容和工具定义变化，并记录发布提交对应的 Git 标签（例如 `v0.2.0`）。
-4. **仅在确认发布时**，在可信终端通过 `uv publish` 发布上一步检查过的两个文件。显式列出两个文件路径，不要通配上传旧版本。凭据通过安全的交互输入或受保护的发布环境提供。
+3. 检查提交差异、作者、许可证和分发内容。推送到 `main`，确认 Windows、Linux 均通过。
+4. 打开 [Publish to PyPI](https://github.com/senyamiku1101/academic-lite-mcp/actions/workflows/publish.yml)，选择 `main`，填写不带 `v` 的版本号。先不勾选上传，检查本次运行的 `pypi-dist` 文件以及提交。
 
-```sh
-# 示例：需替换为本次确切文件名，未获确认时不要运行
-uv publish dist/academic_lite_mcp-0.2.0.tar.gz dist/academic_lite_mcp-0.2.0-py3-none-any.whl
-```
+## 正式上传
 
-5. 发布成功后在仓库外运行 `uvx --refresh academic-lite-mcp@0.2.0 --version`（替换实际版本），核对 PyPI 页面、版本和 MCP 工具列表。
+确认源码可公开、绑定完成且 `main` 仍指向审核过的提交后，重新手动启动同一工作流，勾选上传。工作流再次执行两平台测试，然后由独立作业将本次构建的两份文件上传。只有该作业具有 OIDC 权限，不检出源码。
 
-## 3. 升级和回退
+核对 [PyPI 项目](https://pypi.org/project/academic-lite-mcp/) 的版本、署名、许可证与文件校验值。在仓库外执行 `uvx --refresh academic-lite-mcp@0.2.0 --version`（替换为实际版本）。确认一致后再标记对应的 Git 版本。
 
-PyPI 上相同文件名不能覆盖。修复已发布版本请使用新版本号。出现回归时可让用户临时固定上个可用版本或本地旧 wheel，并重启 MCP 进程。不要依赖删除旧版本来回滚。更改工具名、默认值、返回格式、凭据名称时应说明兼容影响和迁移方式。
+## 出错与回退
+
+- OIDC 绑定失败时核对上面五个字段，特别是文件名与环境名。不要在日志中打印凭据。
+- 若已有文件上传成功，先核对 PyPI 现状，不要覆盖、删除或盲目重复发布。PyPI 不允许重复使用同一文件名。
+- 如需修复已发布的软件，使用新版本号。使用者可暂时固定到仍可下载的旧版本，或指定本地保留的旧 wheel，再重启 MCP 进程。

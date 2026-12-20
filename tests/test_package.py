@@ -10,6 +10,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PackagingTests(unittest.TestCase):
+    def test_author_and_license(self):
+        metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+        self.assertEqual(metadata["authors"], [{"name": "Zhang Yuhan"}])
+        self.assertEqual(metadata["license"], "MIT")
+        self.assertEqual(metadata["license-files"], ["LICENSE"])
+        self.assertIn("Copyright (c) 2026 Zhang Yuhan", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+
+    def test_readme_examples(self):
+        for filename in ("README.md", "README.zh-CN.md"):
+            with self.subTest(filename=filename):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                samples = [json.loads(block.split("```", 1)[0]) for block in text.split("```json")[1:]]
+                config = samples[0]["mcpServers"]["academic-lite"]
+                self.assertEqual(config["command"], "uvx")
+                self.assertEqual(config["args"], [f"academic-lite-mcp@{__version__}"])
+                self.assertTrue(all(f"`{t.name}`" in text for t in TOOLS))
+
     def test_versions_and_dependencies(self):
         metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
         self.assertEqual(metadata["version"], __version__)
