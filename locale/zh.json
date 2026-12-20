@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Academic Lite · 学术检索",
+    "description": "在对话中要求查论文、引文、作者或发文趋势。工具按需加载，检索词会发送给 OpenAlex 或 Semantic Scholar。需 Python 3.11+ 和 MCP SDK，匿名查询可能限流。"
+  }
+}

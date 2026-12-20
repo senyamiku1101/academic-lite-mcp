@@ -1,0 +1,26 @@
+[build-system]
+requires = ["uv_build>=0.10.10,<0.11"]
+build-backend = "uv_build"
+
+[project]
+name = "academic-lite-mcp"
+version = "0.2.0"
+description = "Compact, read-only OpenAlex and Semantic Scholar search over MCP stdio"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.27.0,<2"]
+keywords = ["mcp", "openalex", "semantic-scholar", "literature-search"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.scripts]
+academic-lite-mcp = "academic_lite.__main__:main"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "academic_lite"
+source-include = ["CHANGELOG.md", "tests/*.py", "scripts/check_dist.py"]

@@ -1,0 +1,17 @@
+- insert:
+    - id: academic-lite-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      inject: [profileContext]
+      config:
+        serverName: academic
+        transport: stdio
+        toolLoading: on-demand
+        command: !!js "process.env.ACADEMIC_LITE_PYTHON || (process.platform === 'win32' ? 'py' : 'python3')"
+        cwd: !!js ctx.get('profileContext').dir + '/node_modules/@local/academic-lite-mcp'
+        args: ['-B', '-X', 'utf8', '-m', 'academic_lite']
+        env:
+          OPENALEX_API_KEY: !!js process.env.OPENALEX_API_KEY || ''
+          SEMANTIC_SCHOLAR_API_KEY: !!js process.env.SEMANTIC_SCHOLAR_API_KEY || ''
+        failOnStartupError: true
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 75000

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Academic Lite",
+    "description": "Ask for papers, citations, authors or trends. Tools load on demand and send queries to OpenAlex or Semantic Scholar. Requires Python 3.11+ with the MCP SDK; anonymous requests are quota-limited. Tool guidance and feedback are in Chinese."
+  }
+}
